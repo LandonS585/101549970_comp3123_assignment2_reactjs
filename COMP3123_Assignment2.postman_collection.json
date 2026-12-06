@@ -1,0 +1,208 @@
+{
+  "info": {
+    "name": "COMP3123 Assignment 2",
+    "description": "Postman collection for the COMP 3123 Assignment 2 backend (users, employees, search, picture upload, health check). Run Login first: its test script saves the token into the collection variable called token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "eid", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Signup",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"postman_user\",\n  \"email\": \"postman_user@test.com\",\n  \"password\": \"Password123\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/user/signup",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "user", "signup"]
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "  pm.collectionVariables.set('token', pm.response.json().token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"LandonS585\",\n  \"password\": \"Password123\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/user/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "user", "login"]
+        }
+      }
+    },
+    {
+      "name": "Get all employees",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/emp/employees",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "emp", "employees"]
+        }
+      }
+    },
+    {
+      "name": "Search employees by department",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/emp/employees/search?department=it",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "emp", "employees", "search"],
+          "query": [{ "key": "department", "value": "it" }]
+        }
+      }
+    },
+    {
+      "name": "Search employees by position",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/emp/employees/search?position=developer",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "emp", "employees", "search"],
+          "query": [{ "key": "position", "value": "developer" }]
+        }
+      }
+    },
+    {
+      "name": "Create employee (with picture)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "first_name", "value": "John", "type": "text" },
+            { "key": "last_name", "value": "Smith", "type": "text" },
+            { "key": "email", "value": "john.smith@test.com", "type": "text" },
+            { "key": "position", "value": "Developer", "type": "text" },
+            { "key": "salary", "value": "65000", "type": "text" },
+            { "key": "date_of_joining", "value": "2026-01-15", "type": "text" },
+            { "key": "department", "value": "IT", "type": "text" },
+            { "key": "profile_picture", "type": "file", "src": [] }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/emp/employees",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "emp", "employees"]
+        }
+      }
+    },
+    {
+      "name": "Get employee by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/emp/employees/{{eid}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "emp", "employees", "{{eid}}"]
+        }
+      }
+    },
+    {
+      "name": "Update employee",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "first_name", "value": "John", "type": "text" },
+            { "key": "last_name", "value": "Smith", "type": "text" },
+            { "key": "email", "value": "john.smith@test.com", "type": "text" },
+            { "key": "position", "value": "Senior Developer", "type": "text" },
+            { "key": "salary", "value": "70000", "type": "text" },
+            { "key": "date_of_joining", "value": "2026-01-15", "type": "text" },
+            { "key": "department", "value": "IT", "type": "text" },
+            { "key": "profile_picture", "type": "file", "src": [] }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/emp/employees/{{eid}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "emp", "employees", "{{eid}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete employee",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/emp/employees?eid={{eid}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "emp", "employees"],
+          "query": [{ "key": "eid", "value": "{{eid}}" }]
+        }
+      }
+    },
+    {
+      "name": "Missing token (expect 401)",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/emp/employees",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "emp", "employees"]
+        }
+      }
+    }
+  ]
+}
